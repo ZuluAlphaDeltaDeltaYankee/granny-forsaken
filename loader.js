@@ -111,7 +111,7 @@
 
 (function () {
   "use strict";
-  var files = {"loaderUrl":{"bytes":47517,"decoded":47517},"frameworkUrl":{"bytes":87457,"decoded":443311},"codeUrl":{"bytes":10416030,"decoded":41769031},"dataUrl":{"bytes":92417982,"decoded":109156785}};
+  var files = {"loaderUrl":{"bytes":47517,"decoded":47517},"dataUrl":{"bytes":92419211,"decoded":109158271},"frameworkUrl":{"bytes":87456,"decoded":443311},"codeUrl":{"bytes":10413574,"decoded":41771185}};
   var seen = Object.create(null), port = window.PortLoader;
   var codeKeys = ["loaderUrl","frameworkUrl","codeUrl"];
   port.codeTotal(codeKeys.reduce(function (n,k) { return n + files[k].bytes; },0));

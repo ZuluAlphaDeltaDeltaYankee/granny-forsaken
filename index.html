@@ -13,8 +13,9 @@
       <canvas id="unity-canvas" width=1280 height=720 tabindex="-1"></canvas>
       <div id="unity-warning"> </div>
     </div>
-    <script src="loader.js"></script>
-    <script src="split-loader.js"></script>
+    <script src="loader.js?v=perf1"></script>
+    <script src="split-loader.js?v=perf1"></script>
+    <script src="adaptive-resolution.js?v=perf1"></script>
     <script>
       var canvas = document.querySelector("#unity-canvas");
 
@@ -44,12 +45,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Granny Forsaken Web Build.loader.js";
+      var loaderUrl = buildUrl + "/Granny Forsaken Web Build.loader.js?v=perf1";
       var config = {
         arguments: [],
         dataUrl: buildUrl + "/Granny Forsaken Web Build.data.unityweb",
-        frameworkUrl: buildUrl + "/Granny Forsaken Web Build.framework.js.unityweb",
-        codeUrl: buildUrl + "/Granny Forsaken Web Build.wasm.unityweb",
+        frameworkUrl: buildUrl + "/Granny Forsaken Web Build.framework.js.unityweb?v=perf1",
+        codeUrl: buildUrl + "/Granny Forsaken Web Build.wasm.unityweb?v=perf1",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Granny Forsaken",
@@ -81,6 +82,7 @@
 
 
 
+      window.PortResolution.configure(canvas, config);
       var script = document.createElement("script");
       script.src = loaderUrl;
       script.onerror = () => window.PortLoader.fail("Could not load the Unity runtime. Refresh to retry.");

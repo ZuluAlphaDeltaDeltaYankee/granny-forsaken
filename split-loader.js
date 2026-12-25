@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const manifest = {"Build/Granny Forsaken Web Build.data.unityweb":{"total":92417982,"sha256":"eed08b60c3f40afc37ea98ec2b38e80c65a11a62ca883e61c789e7bb6a86cc5c","parts":[{"suffix":".part000","bytes":20000000,"sha256":"8af98c58599c99e3d89ffb9e1b0f3a6c1e80afa84c227182179ee5883e47d025"},{"suffix":".part001","bytes":20000000,"sha256":"e7438f421153347299dacd93e5412298fbf740eea2ac92bb744f3a69f04ea74f"},{"suffix":".part002","bytes":20000000,"sha256":"1bb0de85b7919d281629f0aa4acc5ac5592f8c3e44c21d9038dd6e956150c493"},{"suffix":".part003","bytes":20000000,"sha256":"733abdd0aa6f2d17fd8e3f092a5ae1d2d811e39c8a2366838408803995109024"},{"suffix":".part004","bytes":12417982,"sha256":"a8856003f6e1f5695c762ce597c7c3d7454cb3b7f74b95941cc3e252a31e1b5d"}]}};
+  const manifest = {"Build/Granny Forsaken Web Build.data.unityweb":{"total":92419211,"sha256":"3c7413b3ecbfdf1ee7c97bb5736dd4cc468f04f648bf433dc94e5ee86f9846ea","parts":[{"suffix":".part000","bytes":20000000,"sha256":"219635f9211e46721638f95aa035a9adcb084d9164c8c163a41f0341623da411"},{"suffix":".part001","bytes":20000000,"sha256":"0565b54a34275f0bc224400ecd719784427889b056d1bdeed95cf7db1674d1ff"},{"suffix":".part002","bytes":20000000,"sha256":"b2a2704e387226db6c64ab5a482448dc24ded9a0ee1f3e65e78ca409d6987f65"},{"suffix":".part003","bytes":20000000,"sha256":"26bf981bcf14455c11da8d30b8d12e643ce2cb4c27d20f1fc3e90ab668110f98"},{"suffix":".part004","bytes":12419211,"sha256":"195c101896f87f0086100885364ca4e3e4127b673bd706bef87530ea56eb48e8"}]}};
   const byUrl = new Map(Object.entries(manifest).map(([key,value]) => [new URL(key,document.baseURI).href,value]));
   const keyFor = input => { const u = new URL(typeof input === "string" ? input : input.url,document.baseURI); u.search=""; u.hash=""; return u.href; };
   const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
@@ -13,7 +13,7 @@
     const notify=(type,loaded)=>{if(typeof options.onProgress==="function")options.onProgress({type,total:entry.total,loaded,lengthComputable:true,chunk:null});};
     notify("progress",0);
     for(let i=0;i<entry.parts.length;i++){
-      const part=entry.parts[i], url=key+part.suffix;
+      const part=entry.parts[i], url=key+part.suffix+"?v="+part.sha256.slice(0,12);
       let lastError;
       currentMax=0;
       for(let attempt=0;attempt<3;attempt++){
